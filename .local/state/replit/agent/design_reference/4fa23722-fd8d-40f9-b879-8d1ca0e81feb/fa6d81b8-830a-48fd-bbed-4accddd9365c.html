@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quentrya - All-in-One Digital & Business Growth Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(50px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #8B5CF6, #3B82F6);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .hero-animation {
+            background: linear-gradient(-45deg, #8B5CF6, #3B82F6, #06B6D4, #8B5CF6);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .parallax-text {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-inter">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+       target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold gradient-text">QUENTRYA</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#services" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">Services</a>
+                        <a href="#case-studies" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">Success Stories</a>
+                        <a href="#process" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">Process</a>
+                        <a href="#testimonials" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">Testimonials</a>
+                        <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                           target="_blank" class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:shadow-lg transition-all transform hover:scale-105">
+                            Book a Call
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-purple-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Services</a>
+                <a href="#case-studies" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Success Stories</a>
+                <a href="#process" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Process</a>
+                <a href="#testimonials" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Testimonials</a>
+                <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                   target="_blank" class="block mx-3 my-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2 rounded-full text-center font-medium">
+                    Book a Call
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-animation">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 text-shadow">
+                    <span id="animatedText" class="parallax-text">Transform Your Business</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    💼 All-in-One Digital & Business Growth Services
+                </p>
+                <p class="text-lg text-white/80 mb-12 max-w-2xl mx-auto">
+                    5+ years | 511+ Brands | 60+ Crore Revenue Generated
+                </p>
+                <div class="space-y-4 sm:space-y-0 sm:space-x-6 sm:flex sm:justify-center">
+                    <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                       target="_blank" class="inline-block bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-50 transition-all transform hover:scale-105 shadow-xl">
+                        <i class="fab fa-whatsapp mr-2"></i>Book a Strategy Call
+                    </a>
+                    <a href="#services" class="inline-block border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-purple-600 transition-all">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive digital solutions to accelerate your business growth</p>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Website Services -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-globe text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Website Services</h3>
+                    <p class="text-gray-600 mb-6">From design to deployment, we create stunning websites that convert visitors into customers.</p>
+                    <div class="text-left space-y-2">
+                        <p class="text-sm text-gray-700">• Website Design & Development</p>
+                        <p class="text-sm text-gray-700">• E-commerce Stores</p>
+                        <p class="text-sm text-gray-700">• Landing Page Creation</p>
+                        <p class="text-sm text-gray-700">• Speed Optimization</p>
+                    </div>
+                </div>
+                
+                <!-- App Services -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">App Development</h3>
+                    <p class="text-gray-600 mb-6">Native and cross-platform mobile applications that engage your audience on the go.</p>
+                    <div class="text-left space-y-2">
+                        <p class="text-sm text-gray-700">• iOS & Android Apps</p>
+                        <p class="text-sm text-gray-700">• Flutter & React Native</p>
+                        <p class="text-sm text-gray-700">• App Store Deployment</p>
+                        <p class="text-sm text-gray-700">• App Store Optimization</p>
+                    </div>
+                </div>
+                
+                <!-- Digital Marketing -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Digital Marketing</h3>
+                    <p class="text-gray-600 mb-6">Data-driven marketing strategies that amplify your reach and maximize ROI.</p>
+                    <div class="text-left space-y-2">
+                        <p class="text-sm text-gray-700">• Social Media Marketing</p>
+                        <p class="text-sm text-gray-700">• Google & Meta Ads</p>
+                        <p class="text-sm text-gray-700">• SEO & Content Strategy</p>
+                        <p class="text-sm text-gray-700">• Email Marketing</p>
+                    </div>
+                </div>
+                
+                <!-- Content & Copy -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-pen-fancy text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Content & Copy</h3>
+                    <p class="text-gray-600 mb-6">Compelling content that tells your story and drives conversions.</p>
+                    <div class="text-left space-y-2">
+                        <p class="text-sm text-gray-700">• Copywriting & Content Writing</p>
+                        <p class="text-sm text-gray-700">• Script Writing</p>
+                        <p class="text-sm text-gray-700">• Legal Document Drafting</p>
+                        <p class="text-sm text-gray-700">• Business Proposals</p>
+                    </div>
+                </div>
+                
+                <!-- Automation & AI -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Automation & AI</h3>
+                    <p class="text-gray-600 mb-6">Smart automation solutions that streamline your operations and boost efficiency.</p>
+                    <div class="text-left space-y-2">
+                        <p class="text-sm text-gray-700">• Chatbot Development</p>
+                        <p class="text-sm text-gray-700">• Business Process Automation</p>
+                        <p class="text-sm text-gray-700">• Voice Assistant Setup</p>
+                        <p class="text-sm text-gray-700">• CRM Integration</p>
+                    </div>
+                </div>
+                
+                <!-- Cybersecurity -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Cybersecurity</h3>
+                    <p class="text-gray-600 mb-6">Comprehensive security solutions to protect your digital assets and data.</p>
+                    <div class="text-left space-y-2">
+                        <p class="text-sm text-gray-700">• VAPT & Penetration Testing</p>
+                        <p class="text-sm text-gray-700">• Malware Removal</p>
+                        <p class="text-sm text-gray-700">• Security Setup</p>
+                        <p class="text-sm text-gray-700">• Compliance Support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                   target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105">
+                    <i class="fab fa-whatsapp mr-2"></i>Get Started Today
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services Sections -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Website Services Detail -->
+            <div class="mb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-6">🌐 Website Services</h3>
+                        <p class="text-lg text-gray-600 mb-8">Clean, modern designs that are mobile-friendly and user-focused.</p>
+                        <!-- Modern business website design showcasing professional layout and clean interface -->
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                             alt="Modern website design interface" class="rounded-xl shadow-lg w-full h-auto" />
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-paint-brush text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Website Design</h4>
+                                <p class="text-gray-600">Clean, modern designs that are mobile-friendly and user-focused.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-code text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Website Development</h4>
+                                <p class="text-gray-600">Functional websites built with WordPress, HTML, Shopify, React, and more.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-shopping-cart text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">E-commerce Stores</h4>
+                                <p class="text-gray-600">Secure online shops to sell your products or services.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-tachometer-alt text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Speed Optimization</h4>
+                                <p class="text-gray-600">Make your site load faster for better user experience and Google ranking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Marketing Detail -->
+            <div class="mb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fab fa-facebook-f text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Social Media Marketing</h4>
+                                <p class="text-gray-600">Grow your presence on Instagram, Facebook, YouTube, and more.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fab fa-google text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Paid Ads</h4>
+                                <p class="text-gray-600">Targeted ad campaigns on Google, Meta, YouTube, and LinkedIn to drive sales.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-search text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">SEO</h4>
+                                <p class="text-gray-600">Rank higher on Google and get organic traffic that converts.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-envelope text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Email Marketing</h4>
+                                <p class="text-gray-600">Send newsletters and offers that bring customers back.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-6">🚀 Digital Marketing Services</h3>
+                        <p class="text-lg text-gray-600 mb-8">Data-driven strategies to amplify your reach and maximize ROI.</p>
+                        <!-- Digital marketing analytics dashboard showing growth charts and social media metrics -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                             alt="Digital marketing analytics dashboard" class="rounded-xl shadow-lg w-full h-auto" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Voice & Audio Services -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-microphone text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">🎙️ Voice & Audio</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Voice-Over Services</li>
+                        <li>• Dubbing Services</li>
+                        <li>• Podcast Editing</li>
+                        <li>• Ad Voice Recording</li>
+                    </ul>
+                </div>
+                
+                <!-- Media & Creative -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-video text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">🎥 Media Production</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Video Editing</li>
+                        <li>• Product Shoots</li>
+                        <li>• Graphic Design</li>
+                        <li>• Logo Design</li>
+                    </ul>
+                </div>
+                
+                <!-- Analytics -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-bar text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">📊 Analytics</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Performance Reports</li>
+                        <li>• Heatmaps & Tracking</li>
+                        <li>• A/B Testing</li>
+                        <li>• CRM Integration</li>
+                    </ul>
+                </div>
+                
+                <!-- Business Growth -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">📈 Business Growth</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Brand Strategy</li>
+                        <li>• Marketing Roadmap</li>
+                        <li>• Funnel Design</li>
+                        <li>• Revenue Growth Plans</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Success Stories</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Real results from real businesses that partnered with Quentrya</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Case Study 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="mb-6">
+                        <!-- Success story showing revenue growth chart with upward trending arrow -->
+                        <img src="https://pixabay.com/get/ge359693f1662b4f8e19fbe6697a7d6faf14d9d8cdf0be974e1ecbe041e9596fdaed8beb8999212fd9915f627037c801dd798ccf80814dee80da8e085faa4880f_1280.jpg" 
+                             alt="Revenue growth success chart" class="rounded-lg w-full h-48 object-cover" />
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">4Cr+ Revenue Generated</h3>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Astrology Services</h4>
+                        <p class="text-gray-600">Transformed an astrology consultation business with strategic digital marketing, generating over 4 crores in revenue through targeted campaigns.</p>
+                    </div>
+                </div>
+                
+                <!-- Case Study 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="mb-6">
+                        <!-- Lead generation funnel visualization with customer icons and conversion metrics -->
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                             alt="Lead generation success metrics" class="rounded-lg w-full h-48 object-cover" />
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">12,000+ Quality Leads</h3>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Document Services</h4>
+                        <p class="text-gray-600">Created a comprehensive lead generation system that delivered over 12,000 high-quality leads for a document verification service.</p>
+                    </div>
+                </div>
+                
+                <!-- Case Study 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="mb-6">
+                        <!-- Online course platform interface with student enrollment numbers -->
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                             alt="Online learning platform success" class="rounded-lg w-full h-48 object-cover" />
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">10,000+ Course Sales</h3>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Educational Platform</h4>
+                        <p class="text-gray-600">Launched a comprehensive course marketing strategy that resulted in over 10,000 course enrollments within the first year.</p>
+                    </div>
+                </div>
+                
+                <!-- Case Study 4 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="mb-6">
+                        <!-- E-commerce growth dashboard showing 10x return on investment -->
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                             alt="E-commerce success dashboard" class="rounded-lg w-full h-48 object-cover" />
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">10x ROI on E-commerce</h3>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Spiritual Products</h4>
+                        <p class="text-gray-600">Scaled an e-commerce spiritual products brand to achieve 10x return on advertising spend through strategic optimization.</p>
+                    </div>
+                </div>
+                
+                <!-- Case Study 5 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="mb-6">
+                        <!-- Website conversion rate optimization showing before and after metrics -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                             alt="Conversion rate optimization results" class="rounded-lg w-full h-48 object-cover" />
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">50% Conversion Increase</h3>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Food Brand</h4>
+                        <p class="text-gray-600">Redesigned and optimized a food brand's website, resulting in a 50% increase in conversion rates and improved user experience.</p>
+                    </div>
+                </div>
+                
+                <!-- Case Study 6 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="mb-6">
+                        <!-- Business growth metrics showing profit increase and sales funnel optimization -->
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                             alt="Business growth and profit optimization" class="rounded-lg w-full h-48 object-cover" />
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">50% More Profit</h3>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Webinar Business</h4>
+                        <p class="text-gray-600">Optimized webinar funnels and sales processes, resulting in 30% more upsales and 50% increased profit margins.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                   target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105">
+                    <i class="fab fa-whatsapp mr-2"></i>Create Your Success Story
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">How It Works</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Our proven 3-step process to transform your business</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center relative">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Plan Your Growth</h3>
+                    <p class="text-gray-600 mb-6">Dream big, strategize with us, and turn plans into profits. We analyze your business and create a customized growth strategy.</p>
+                    <!-- Strategic planning session with business professionals discussing growth charts -->
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                         alt="Strategic business planning session" class="rounded-lg mx-auto w-full h-48 object-cover" />
+                    
+                    <!-- Arrow for desktop -->
+                    <div class="hidden md:block absolute top-10 -right-4 text-purple-600 text-4xl">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center relative">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Execute the Project</h3>
+                    <p class="text-gray-600 mb-6">We're your project navigators, turning plans into reality. Our expert team handles everything with precision and care.</p>
+                    <!-- Development team working on project implementation with computers and collaboration -->
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                         alt="Team collaborating on project execution" class="rounded-lg mx-auto w-full h-48 object-cover" />
+                    
+                    <!-- Arrow for desktop -->
+                    <div class="hidden md:block absolute top-10 -right-4 text-purple-600 text-4xl">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Count the Profits</h3>
+                    <p class="text-gray-600 mb-6">Sit back, relax, and let the profits set sail. Your success story starts with measurable results and continuous growth.</p>
+                    <!-- Business success celebration with growth charts and profit visualization -->
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250" 
+                         alt="Business success and profit growth celebration" class="rounded-lg mx-auto w-full h-48 object-cover" />
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                   target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105">
+                    <i class="fab fa-whatsapp mr-2"></i>Start Your Journey
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Why Choose Quentrya?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">What makes us unique in the digital marketplace</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <!-- Others Column -->
+                    <div class="p-8 bg-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-600 mb-8 text-center">Others</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </div>
+                                <span class="text-gray-600">Longer turnaround time</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </div>
+                                <span class="text-gray-600">Mediocre methods</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </div>
+                                <span class="text-gray-600">Lack of timely reporting</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </div>
+                                <span class="text-gray-600">No prompt answers</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </div>
+                                <span class="text-gray-600">Limited expertise</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quentrya Column -->
+                    <div class="p-8 bg-gradient-to-br from-purple-50 to-blue-50">
+                        <h3 class="text-2xl font-bold gradient-text mb-8 text-center">QUENTRYA</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </div>
+                                <span class="text-gray-700 font-medium">Faster and quick responses</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </div>
+                                <span class="text-gray-700 font-medium">Ethical approach</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </div>
+                                <span class="text-gray-700 font-medium">Accurate reporting</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </div>
+                                <span class="text-gray-700 font-medium">Precise resolutions</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </div>
+                                <span class="text-gray-700 font-medium">All-in-one expertise</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-lg text-gray-600 mb-6">Still have questions?</p>
+                <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                   target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105">
+                    <i class="fab fa-whatsapp mr-2"></i>Chat with Our Experts
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Client Testimonials</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from our satisfied clients about their success stories</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Quentrya transformed our digital presence completely. Their strategic approach to our website and marketing campaigns resulted in a 300% increase in leads within just 3 months."</p>
+                    <div class="flex items-center">
+                        <!-- Professional business owner headshot for testimonial -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                             alt="Satisfied client testimonial" class="w-12 h-12 rounded-full object-cover mr-4" />
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Rajesh Kumar</h4>
+                            <p class="text-gray-600 text-sm">CEO, Tech Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"The team at Quentrya is exceptional. They delivered our e-commerce platform ahead of schedule and the results exceeded our expectations. Highly recommended!"</p>
+                    <div class="flex items-center">
+                        <!-- Female business professional providing positive testimonial -->
+                        <img src="https://pixabay.com/get/ge6645327849963ce5b881b5fea57bad87381d4cbd0c9da89be756c5ec1398e9ce0d0b9a0340d2ae809c4eba26835c8015309c1dd3e0369bc6a5595f2d07417a3_1280.jpg" 
+                             alt="Happy female client testimonial" class="w-12 h-12 rounded-full object-cover mr-4" />
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Priya Sharma</h4>
+                            <p class="text-gray-600 text-sm">Founder, Fashion Brand</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Working with Quentrya has been a game-changer for our business. Their comprehensive approach to digital marketing helped us scale from startup to industry leader."</p>
+                    <div class="flex items-center">
+                        <!-- Entrepreneur providing business growth testimonial -->
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                             alt="Successful entrepreneur client testimonial" class="w-12 h-12 rounded-full object-cover mr-4" />
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Arjun Patel</h4>
+                            <p class="text-gray-600 text-sm">Director, Consulting Firm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">Everything you need to know about working with Quentrya</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <button class="faq-button w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" 
+                            onclick="toggleFAQ(1)">
+                        <h3 class="text-lg font-semibold text-gray-900">Why should I choose Quentrya over other agencies?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transform transition-transform" id="faq-icon-1"></i>
+                    </button>
+                    <div class="faq-content px-8 pb-6 hidden" id="faq-content-1">
+                        <p class="text-gray-600">Choosing Quentrya means choosing a results-driven, client-focused, and technologically advanced digital partner. With a proven track record, personalized strategies, and a commitment to transparent communication, we are confident in our ability to elevate your online presence and drive sustainable business growth.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <button class="faq-button w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" 
+                            onclick="toggleFAQ(2)">
+                        <h3 class="text-lg font-semibold text-gray-900">What sets Quentrya apart from the competition?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transform transition-transform" id="faq-icon-2"></i>
+                    </button>
+                    <div class="faq-content px-8 pb-6 hidden" id="faq-content-2">
+                        <p class="text-gray-600">Quentrya stands out by offering a potent combination of advanced technology, customization options, data-driven insights, and a proven track record. We provide all-in-one digital and business growth services under one roof, ensuring consistency and quality across all your digital initiatives.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <button class="faq-button w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" 
+                            onclick="toggleFAQ(3)">
+                        <h3 class="text-lg font-semibold text-gray-900">How can Quentrya guarantee accurate reporting?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transform transition-transform" id="faq-icon-3"></i>
+                    </button>
+                    <div class="faq-content px-8 pb-6 hidden" id="faq-content-3">
+                        <p class="text-gray-600">Quentrya's commitment to accuracy is upheld through advanced technology, real-time validation, transparency, a knowledgeable team, and a rigorous quality control process. By choosing Quentrya, clients can trust that their reporting is reliable and reflects the most accurate and current data available.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <button class="faq-button w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" 
+                            onclick="toggleFAQ(4)">
+                        <h3 class="text-lg font-semibold text-gray-900">What services does Quentrya offer?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transform transition-transform" id="faq-icon-4"></i>
+                    </button>
+                    <div class="faq-content px-8 pb-6 hidden" id="faq-content-4">
+                        <p class="text-gray-600">We offer comprehensive digital and business growth services including Website Development, Mobile App Development, Digital Marketing, Content Creation, Voice & Audio Services, Cybersecurity, Chatbot & Automation, Media Production, Analytics, and Business Growth Strategy.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <button class="faq-button w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" 
+                            onclick="toggleFAQ(5)">
+                        <h3 class="text-lg font-semibold text-gray-900">How long does a typical project take?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transform transition-transform" id="faq-icon-5"></i>
+                    </button>
+                    <div class="faq-content px-8 pb-6 hidden" id="faq-content-5">
+                        <p class="text-gray-600">Project timelines vary depending on scope and complexity. Simple websites can be completed in 2-4 weeks, while complex e-commerce platforms or mobile apps may take 8-12 weeks. We provide detailed timelines during our initial consultation and keep you updated throughout the process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-gradient-to-r from-purple-600 to-blue-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Transform Your Business?</h2>
+            <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
+                Join 500+ successful businesses that have scaled with Quentrya's comprehensive digital solutions
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                <!-- Career Contact -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold text-white mb-4">Join Our Team</h3>
+                    <p class="text-white/80 mb-6">Would you like to join our growing team?</p>
+                    <a href="mailto:hr@quentrya.com" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>hr@quentrya.com
+                    </a>
+                </div>
+                
+                <!-- Project Contact -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold text-white mb-4">Start Your Project</h3>
+                    <p class="text-white/80 mb-6">Have a project in mind?</p>
+                    <a href="mailto:hello@quentrya.com" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>hello@quentrya.com
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" 
+                   target="_blank" class="inline-block bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl">
+                    <i class="fab fa-whatsapp mr-2"></i>Book a Strategy Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold gradient-text mb-4">QUENTRYA</h3>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        All-in-One Digital & Business Growth Services. We help businesses transform their digital presence and achieve sustainable growth through innovative solutions.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Website Development</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">App Development</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Digital Marketing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Content Creation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cybersecurity</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Our Services</a></li>
+                        <li><a href="#case-studies" class="hover:text-white transition-colors">Success Stories</a></li>
+                        <li><a href="#process" class="hover:text-white transition-colors">Our Process</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a></li>
+                        <li><a href="https://api.whatsapp.com/send/?phone=919432465369&text=Hi%20QUENTRYA,%20I'm%20interested%20in%20your%20services" target="_blank" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Quentrya. All rights reserved. | 
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollProgress = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('scrollIndicator').style.width = scrollProgress + '%';
+        });
+
+        // Animated text change on scroll
+        const animatedTextElement = document.getElementById('animatedText');
+        const textOptions = [
+            'Transform Your Business',
+            'Scale Your Growth',
+            'Boost Your Revenue',
+            'Dominate Your Market',
+            'Automate Your Success'
+        ];
+        let currentTextIndex = 0;
+
+        // TODO: Implement scroll-based text animation using Intersection Observer
+        function changeAnimatedText() {
+            currentTextIndex = (currentTextIndex + 1) % textOptions.length;
+            animatedTextElement.style.transform = 'translateY(-50px)';
+            animatedTextElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                animatedTextElement.textContent = textOptions[currentTextIndex];
+                animatedTextElement.style.transform = 'translateY(0)';
+                animatedTextElement.style.opacity = '1';
+            }, 300);
+        }
+
+        // Change text every 3 seconds
+        setInterval(changeAnimatedText, 3000);
+
+        // FAQ Toggle Function
+        function toggleFAQ(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all service cards and other animated elements
+        document.querySelectorAll('.service-card, .bg-white').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-text');
+            
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Service card hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
